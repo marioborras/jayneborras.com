@@ -44,7 +44,6 @@ for (const link of $$('.video-facade')) {
     iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.videoId)}?autoplay=1&rel=0`;
     iframe.title = `YouTube video: ${link.dataset.videoTitle}`;
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     videoTitle.textContent = link.dataset.videoTitle;
     videoFrame.replaceChildren(iframe);
@@ -216,8 +215,11 @@ if (CSS.supports('scroll-target-group: auto')) {
       else link.removeAttribute('aria-current');
     }
   };
-  sync();
-  addEventListener('scrollend', sync);
+  // :target-current settles a frame or two after scrolling stops.
+  const syncSoon = () => requestAnimationFrame(() => requestAnimationFrame(sync));
+  syncSoon();
+  addEventListener('scrollend', syncSoon);
+  menu?.addEventListener('toggle', syncSoon);
 } else {
   // Fallback: highlight the section crossing the middle of the viewport.
   const linkFor = new Map(navLinks.map((link) => [link.hash.slice(1), link]));

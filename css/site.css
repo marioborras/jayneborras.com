@@ -112,7 +112,7 @@
 * { font-size-adjust: from-font; } /* keeps fallback fonts visually stable during swap */
 
 html {
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   @media (prefers-reduced-motion: no-preference) {
@@ -277,7 +277,7 @@ section[tabindex="-1"]:focus { outline: none; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: color-mix(in oklab, var(--ink) 88%, transparent);
+    background: color-mix(in oklab, var(--ink) 94%, transparent);
     backdrop-filter: blur(12px) saturate(1.2);
     -webkit-backdrop-filter: blur(12px) saturate(1.2);
     border-block-end: 1px solid color-mix(in oklab, var(--paper) 10%, transparent);
@@ -799,13 +799,6 @@ section[tabindex="-1"]:focus { outline: none; }
     line-height: 1.75;
   }
   .section-title + p { margin-block-start: 2rem; }
-}
-.bio-pending {
-  padding: 1.25rem 1.5rem;
-  border: 1px dashed var(--accent);
-  border-radius: var(--radius);
-  color: var(--muted);
-  font-style: italic;
 }
 
 /* ---------- Contact ---------- */
