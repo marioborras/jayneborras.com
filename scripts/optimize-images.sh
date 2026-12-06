@@ -7,6 +7,8 @@
 # never deployed) and writes responsive versions to assets/img/:
 #   <slug>-<width>.avif and <slug>-<width>.webp at 480, 960, 1600 and 2400 px wide.
 # Widths larger than the original are skipped, so nothing is ever upscaled.
+# If the original falls between two of those widths (e.g. 2048 px), it is also
+# encoded at its own full width (<slug>-2048.*) so no resolution is lost.
 # It also builds assets/img/og-image.jpg (1200x630) for social sharing and
 # downloads the YouTube thumbnails used by the video facades.
 #
@@ -25,11 +27,11 @@ mkdir -p "$OUT"
 
 # "Original file name|output slug". Add a line here when you add a photo.
 PHOTOS=(
-  "Mount Conducting 1.jpg|conducting-1"
-  "Mount Conducting 2.jpg|conducting-2"
+  "Mount Conducting 1 Original.jpg|conducting-1"
+  "Mount Conducting 2 Original.jpg|conducting-2"
   "DCCC Christmas copy.jpg|dccc-christmas"
-  "Mount Hands.jpg|hands"
-  "Mount Hug.jpg|hug"
+  "Mount Hands Original.jpg|hands"
+  "Mount Hug Original.jpg|hug"
   "Teaching.jpg|teaching"
   "headshot.jpg|headshot"
 )
@@ -50,20 +52,25 @@ encode() { # <input> <slug> <width>
   echo "  $slug-$w.{avif,webp}"
 }
 
-process() { # <input> <slug>
-  local in="$1" slug="$2" src_w
+process() { # <input> <slug> [native]
+  local in="$1" slug="$2" native="${3:-}" src_w
   src_w="$(width_of "$in")"
   echo "$slug (${src_w}px wide)"
+  local largest=0
   for w in "${WIDTHS[@]}"; do
-    if (( w <= src_w )); then encode "$in" "$slug" "$w"; fi
+    if (( w <= src_w )); then encode "$in" "$slug" "$w"; largest=$w; fi
   done
+  local max_w="${WIDTHS[${#WIDTHS[@]}-1]}"
+  if [[ -n "$native" ]] && (( src_w > largest && src_w < max_w )); then
+    encode "$in" "$slug" "$src_w"
+  fi
 }
 
 for entry in "${PHOTOS[@]}"; do
   file_name="${entry%%|*}"
   slug="${entry##*|}"
   if [[ -f "$SRC/$file_name" ]]; then
-    process "$SRC/$file_name" "$slug"
+    process "$SRC/$file_name" "$slug" native
   else
     echo "Missing: $SRC/$file_name (skipped)" >&2
   fi
@@ -79,6 +86,6 @@ for id in "${VIDEOS[@]}"; do
 done
 
 # 1200x630 share image, cropped around the most salient region of the photo.
-"${SHARP[@]}" -i "$SRC/Mount Conducting 1.jpg" -o "$OUT/og-image.jpg" -f jpeg -q 82 --progressive \
+"${SHARP[@]}" -i "$SRC/Mount Conducting 1 Original.jpg" -o "$OUT/og-image.jpg" -f jpeg -q 82 --progressive \
   resize 1200 630 --fit cover --position attention >/dev/null
 echo "og-image.jpg (1200x630)"

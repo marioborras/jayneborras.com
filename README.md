@@ -45,7 +45,7 @@ Then open the address it prints (usually http://localhost:3000). The copy-email 
 ./scripts/optimize-images.sh
 ```
 
-This needs Node.js, because it runs `sharp-cli` through `npx`. For every photo it writes AVIF and WebP files at 480, 960, 1600 and 2400 px wide to `assets/img/`, skipping any width larger than the original so nothing is upscaled. It also rebuilds `assets/img/og-image.jpg` (the 1200×630 image shown when the link is shared) from *Mount Conducting 1*. Commit the new files in `assets/img/`.
+This needs Node.js, because it runs `sharp-cli` through `npx`. For every photo it writes AVIF and WebP files at 480, 960, 1600 and 2400 px wide to `assets/img/`, skipping any width larger than the original so nothing is upscaled. If a photo's own width falls between two of those sizes (say 2048 px), it is also saved at that full width so no detail is lost. It also rebuilds `assets/img/og-image.jpg` (the 1200×630 image shown when the link is shared) from *Mount Conducting 1 Original*. Commit the new files in `assets/img/`.
 
 ## Deploy to GitHub Pages
 
