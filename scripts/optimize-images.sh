@@ -38,7 +38,7 @@ PHOTOS=(
 
 # YouTube video IDs (see content/videos.md). Thumbnails are self-hosted so the
 # page makes no request to YouTube until a visitor presses play.
-VIDEOS=(nUYDUa31pYE WWWx41mn19s Hh9qdllGPTw)
+VIDEOS=(nUYDUa31pYE WWWx41mn19s Hh9qdllGPTw duqBPQno62M EApwyYMIfh4)
 
 # Pixel width of a JPEG, read from `file` (works on macOS and Linux).
 width_of() {
