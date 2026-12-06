@@ -816,16 +816,8 @@ section[tabindex="-1"]:focus { outline: none; }
   .section-title { max-inline-size: none; }
   .section-title::after { margin-inline: auto; }
 }
-.contact-invite {
-  margin-block-start: 1.5rem;
-  max-inline-size: 48ch;
-  color: var(--muted);
-  font-family: var(--font-serif);
-  font-size: var(--step-1);
-  font-style: italic;
-}
 .contact-email {
-  margin-block: 1.5rem 1.75rem;
+  margin-block: 2.25rem 1.75rem;
   font-family: var(--font-serif);
   font-size: clamp(1.75rem, 1rem + 4vw, 3.75rem);
   line-height: 1.15;
