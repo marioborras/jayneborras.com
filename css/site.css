@@ -691,6 +691,59 @@ section[tabindex="-1"]:focus { outline: none; }
   }
 }
 
+/* ---------- Delaware County Children's Chorus ---------- */
+.chorus {
+  background: var(--surface);   /* deeper cream: separates it from the light section below */
+}
+.chorus-layout {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 3vw, 5rem);
+  align-items: center;
+  @media (width >= 56rem) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+.chorus-photo {
+  margin: 0;
+  img { inline-size: 100%; border-radius: var(--radius); }
+}
+.chorus-logo {
+  inline-size: clamp(6.5rem, 5rem + 4vw, 9rem);
+  block-size: auto;
+  margin-block-end: 2rem;
+  /* The logo's navy wordmark needs a light ground; give it one in dark mode */
+  @media (prefers-color-scheme: dark) {
+    padding: 0.85rem;
+    border-radius: 0.5rem;
+    background: var(--paper);
+    box-sizing: content-box;
+  }
+}
+.chorus-place {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+}
+.chorus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-block-start: 2.25rem;
+}
+
+/* Links on the chorus name in running text */
+.role-card p a,
+.timeline-org a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover { color: var(--accent); text-decoration-thickness: 2px; }
+}
+
 /* ---------- Ensembles timeline ---------- */
 .timeline {
   list-style: none;

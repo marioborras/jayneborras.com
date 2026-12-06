@@ -36,7 +36,8 @@ const videoDialog = $('#video-dialog');
 const videoFrame = $('.video-frame', videoDialog);
 const videoTitle = $('#video-dialog-title');
 
-for (const link of $$('.video-facade')) {
+// Any link with data-video-id opens the player: the video cards and inline links alike.
+for (const link of $$('a[data-video-id]')) {
   link.addEventListener('click', (e) => {
     if (!isPlainClick(e)) return; // let "open in new tab" work
     e.preventDefault();

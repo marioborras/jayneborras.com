@@ -34,6 +34,7 @@ PHOTOS=(
   "Mount Hug Original.jpg|hug"
   "Teaching.jpg|teaching"
   "headshot.jpg|headshot"
+  "Winter-Concert-1.jpg|winter-concert"
 )
 
 # YouTube video IDs (see content/videos.md). Thumbnails are self-hosted so the
@@ -84,6 +85,17 @@ for id in "${VIDEOS[@]}"; do
   fi
   process "$thumb" "video-$id"
 done
+
+# Delaware County Children's Chorus logo (transparent). dccc-logo.png is the
+# visible area of the PNG embedded in dccc-logo-name.svg (a Figma export).
+LOGO="$SRC/dccc-logo.png"
+if [[ -f "$LOGO" ]]; then
+  for w in 360 720; do
+    # A flat graphic: a 64-colour palette PNG is several times smaller than WebP here.
+    "${SHARP[@]}" -i "$LOGO" -o "$OUT/dccc-logo-$w.png" -f png --colors 64 -c 9 resize "$w" >/dev/null
+    echo "  dccc-logo-$w.png"
+  done
+fi
 
 # 1200x630 share image, cropped around the most salient region of the photo.
 "${SHARP[@]}" -i "$SRC/Mount Conducting 1 Original.jpg" -o "$OUT/og-image.jpg" -f jpeg -q 82 --progressive \

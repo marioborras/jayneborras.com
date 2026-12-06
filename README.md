@@ -37,6 +37,8 @@ Then open the address it prints (usually http://localhost:3000). The copy-email 
 3. Run the script (see below).
 4. In `index.html`, copy one gallery `<li>` and change its file names, `width`/`height` and `alt` text. Every photo needs alt text that describes it.
 
+**Chorus logo.** `assets/photos-original/dccc-logo.png` holds the Delaware County Children's Chorus logo, taken from the PNG inside `dccc-logo-name.svg`. The script turns it into small palette PNGs (`assets/img/dccc-logo-360.png` and `-720.png`). If the chorus sends a true vector logo, replace that file and re-run the script.
+
 **Contact email.** Search `index.html` for the address. It appears in the contact section, the footer and the JSON-LD block.
 
 ## Re-run image optimization
