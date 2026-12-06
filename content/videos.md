@@ -11,14 +11,14 @@ public oEmbed data on 2026-12-06. Source list: the site planning Google Doc.
 | 2 | *Pure Imagination* | <!-- TODO: composer/arranger not confirmed --> | Delaware County Children's Chorus | `WWWx41mn19s` | https://www.youtube.com/watch?v=WWWx41mn19s |
 | 3 | *My River Runs to Thee* | <!-- TODO: composer not confirmed --> | Women's Voices Chorus | `Hh9qdllGPTw` | https://www.youtube.com/watch?v=Hh9qdllGPTw |
 
-### At the keyboard
+### Accompanist
 
 Added 2026-12-06 from the site planning doc. Both are on Jayne Borras's own
 YouTube channel; arrangers are taken from the YouTube titles.
 
 | Order | Title | Arranger | Ensemble | Jayne's role | Video ID | URL |
 |---|---|---|---|---|---|---|
-| 4 | *Hold On* | arr. Victor Johnson | The Episcopal Academy | Accompanist | `duqBPQno62M` | https://www.youtube.com/watch?v=duqBPQno62M |
+| 4 | *Hold On* | arr. Victor Johnson | The Episcopal Academy | Pianist | `duqBPQno62M` | https://www.youtube.com/watch?v=duqBPQno62M |
 | 5 | *Christmas Medley* | arr. Mark Hayes | The Episcopal Academy | Organist | `EApwyYMIfh4` | https://www.youtube.com/watch?v=EApwyYMIfh4 |
 
 ## To change a video
