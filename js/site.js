@@ -223,8 +223,8 @@ if (CSS.supports('scroll-target-group: auto')) {
 } else {
   // Fallback: highlight the section crossing the middle of the viewport.
   const linkFor = new Map(navLinks.map((link) => [link.hash.slice(1), link]));
-  linkFor.set('biography', linkFor.get('about')); // the long bio belongs to "About"
-  linkFor.set('top', null);                        // nothing is active over the hero
+  linkFor.set('top', null);    // nothing is active over the hero
+  linkFor.set('glance', null); // or the at-a-glance intro
 
   const setActive = (active) => {
     for (const link of navLinks) {
