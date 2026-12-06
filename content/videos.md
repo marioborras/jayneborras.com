@@ -9,7 +9,7 @@ public oEmbed data on 2026-12-06. Source list: the site planning Google Doc.
 |---|---|---|---|---|---|
 | 1 (lead) | *Elijah Rock* | Moses Hogan | Lehigh Valley Chorale | `nUYDUa31pYE` | https://www.youtube.com/watch?v=nUYDUa31pYE |
 | 2 | *Pure Imagination* | <!-- TODO: composer/arranger not confirmed --> | Delaware County Children's Chorus | `WWWx41mn19s` | https://www.youtube.com/watch?v=WWWx41mn19s |
-| 3 | *My River Runs to Thee* | <!-- TODO: composer not confirmed --> | Women's Voices Chorus | `Hh9qdllGPTw` | https://www.youtube.com/watch?v=Hh9qdllGPTw |
+| 3 | *My River Runs to Thee* | Jayne Borras | Women's Voices Chorus | `Hh9qdllGPTw` | https://www.youtube.com/watch?v=Hh9qdllGPTw |
 
 ### Accompanist
 
