@@ -1,0 +1,11 @@
+# Full-resolution originals stay local; only optimized output in assets/img/ is deployed
+assets/photos-original/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (npx caches, if any)
+node_modules/
